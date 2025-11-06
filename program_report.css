@@ -1,0 +1,821 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f5f5f5;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border: 2px solid #000;
+}
+
+/* Report-specific container */
+.report-container {
+    max-width: 100%;
+    margin: 0 auto;
+    background: white;
+    padding: 0;
+    border: 2px solid #000;
+}
+
+/* Header Styles */
+
+.report-header {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+.report-header td {
+    vertical-align: middle;
+}
+.report-header .logo-cell {
+    width: 100px;
+    padding: 10px;
+    border-right: 2px solid #000;
+}
+.report-header .logo-cell.right {
+    border-right: none;
+    border-left: 2px solid #000;
+}
+.report-header .header-text-cell {
+    text-align: center;
+    padding: 10px 20px;
+}
+.logo {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+.header-text-center .school-name{
+    font-weight: 900;
+    font-size: 16px;
+    margin-bottom:6px;
+}
+.header-text-center .address-line{
+    font-size: 13px;
+    line-height:1.1;
+}
+
+/* Form Title */
+
+.title-bar {
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 12px;
+    font-weight: 900;
+    border-top: 3px solid #000;
+    border-bottom: 3px solid #000;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+}
+
+/* Form Styles */
+/* Main report table */
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid #000;
+}
+.report-table td {
+    border-bottom: 1px solid #000;
+    padding: 12px 10px;
+    vertical-align: top;
+}
+.report-table tr:last-child td { border-bottom: none; }
+.report-table td + td { border-left: 1px solid #000; }
+.report-table .label {
+    width: 220px;
+    font-weight: 800;
+    background: #fff;
+    padding-left: 14px;
+}
+.report-table .value {
+    width: calc(100% - 200px);
+}
+.guru-section .guru-entry{
+    margin-top:8px;
+}
+
+/* Page wrapper for multiple pages; print each page separately */
+.page {
+    background: white;
+    margin-bottom: 24px;
+    padding: 0 12px 18px 12px;
+}
+
+@media print {
+    .page { page-break-after: always; }
+}
+
+.page-content { padding: 12px 6px; }
+
+/* Content boxes for page 2 */
+.content-box {
+    border: 2px solid #000;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #fff;
+}
+.box-title {
+    font-weight: 900;
+    font-size: 15px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #333;
+}
+
+.activity-list, .summary-list { margin-left: 18px; margin-top: 8px; }
+.activity-list li, .summary-list li { margin-bottom: 8px; }
+.activity-list[contenteditable="true"]:focus, .summary-list[contenteditable="true"]:focus {
+    /* No visual outline - simply editable */
+    cursor: text;
+}
+.section-sep { border: 0; border-top: 8px solid #333; margin: 14px 0; }
+.summary-title { font-weight:700; margin-top: 8px; margin-bottom: 8px; }
+.section-title { font-weight:700; margin: 12px 0 8px 0; }
+
+/* Page 3: Photo Gallery */
+.photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+}
+.photo-box {
+    border: 2px solid #333;
+    padding: 4px;
+    background: #fff;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    overflow: hidden;
+}
+.photo-box:hover {
+    background-color: #f9f9f9;
+}
+.photo-upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    text-align: center;
+    padding: 20px;
+}
+.upload-icon {
+    color: #999;
+    margin-bottom: 8px;
+}
+.upload-text {
+    font-size: 14px;
+    color: #666;
+}
+.program-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+.photo-remove-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(244, 67, 54, 0.9);
+    color: white;
+    border: 2px solid white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    z-index: 10;
+    transition: background-color 0.2s;
+}
+.photo-remove-btn:hover {
+    background: rgba(211, 47, 47, 1);
+}
+.photo-box.has-photo .photo-remove-btn {
+    display: flex;
+}
+.photo-box.has-photo .photo-upload-placeholder {
+    display: none;
+}
+.photo-box.has-photo .program-photo {
+    display: block !important;
+}
+
+/* Add more photos button */
+.photo-add-btn {
+    border: 2px dashed #999;
+    padding: 4px;
+    background: #f9f9f9;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #666;
+    border-radius: 4px;
+}
+.photo-add-btn:hover {
+    background: #f0f0f0;
+    border-color: #4CAF50;
+    color: #4CAF50;
+}
+.photo-add-btn .add-icon {
+    color: inherit;
+    margin-bottom: 8px;
+}
+.photo-add-btn .add-text {
+    font-size: 14px;
+    font-weight: 600;
+}
+.photo-box.can-remove .photo-remove-btn {
+    display: flex;
+}
+
+/* Signature Section */
+.signature-section {
+    margin-top: 16px;
+}
+.signature-box {
+    margin-bottom: 18px;
+    padding: 8px 0;
+}
+.signature-label {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.signature-line {
+    margin: 6px 0;
+}
+.signature-space {
+    height: 50px;
+    margin: 8px 0;
+}
+.signature-name {
+    font-weight: 700;
+    margin-top: 4px;
+}
+.signature-title {
+    font-size: 14px;
+    margin-top: 2px;
+}
+/* Editable styles - no visual outline, simply editable */
+.editable-signature[contenteditable="true"],
+.editable-value[contenteditable="true"] {
+    cursor: text;
+    outline: none;
+    border: none;
+}
+
+.editable-value,
+.editable-signature {
+    font-size: 16px;
+    line-height: 1.5;
+    outline: none;
+    border: none;
+}
+
+.editable-value:focus,
+.editable-signature:focus {
+    outline: none;
+    border: none;
+}
+
+.activity-list,
+.summary-list {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.activity-list:focus,
+.summary-list:focus {
+    outline: none;
+    border: none;
+}
+
+.toolbar {
+    padding: 10px;
+    border-bottom: 1px solid #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.toolbar .toolbar-left,
+.toolbar .toolbar-right {
+    display: flex;
+    align-items: center;
+}
+.toolbar .btn { margin-left: 8px; }
+.toolbar .toolbar-left .btn { margin-left: 0; }
+
+/* Bottom-left fixed cancel toolbar */
+.bottom-toolbar {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 9999;
+}
+.bottom-toolbar .btn {
+    background: #f44336;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+}
+
+@media print {
+    .bottom-toolbar { display: none; }
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+
+.no-print { margin: 12px; text-align:center; }
+
+.btn { padding: 8px 18px; font-weight:700; border-radius:4px; cursor:pointer; }
+.btn-primary { background:#4CAF50; color:#fff; border:none; }
+
+/* Print adjustments */
+@media print {
+    body { background: white; padding: 0; }
+    .report-container { border: none; }
+    .no-print { display: none; }
+}
+
+/* (Old form styles removed — this file focuses on report view) */
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .header-text h1 {
+        font-size: 14px;
+    }
+    
+    .header-text h2 {
+        font-size: 12px;
+    }
+    
+    .logo-left, .logo-right {
+        margin: 10px 0;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+
+/* Report List Section */
+.report-list-container {
+    max-width: 100%;
+    margin: 30px auto;
+    background: #f8f8f8;
+    padding: 20px;
+    border: 2px solid #000;
+}
+.report-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #ddd;
+}
+.report-list-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+.report-list-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.search-input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 200px;
+}
+.btn-icon {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+.btn-icon:hover {
+    background: #f0f0f0;
+    border-color: #4CAF50;
+}
+.report-list-content {
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.report-list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.report-list-table thead {
+    background: #f5f5f5;
+}
+.report-list-table th {
+    padding: 12px 10px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 2px solid #ddd;
+}
+.report-list-table td {
+    padding: 12px 10px;
+    font-size: 14px;
+    color: #555;
+    border-bottom: 1px solid #eee;
+}
+.report-list-table tbody tr:hover {
+    background: #f9f9f9;
+}
+.report-list-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.btn-view {
+    /* gradient circular view button (important to override other rules) */
+    background-image: linear-gradient(90deg, #da8cff 0%, #9a55ff 100%) !important;
+    background-color: transparent !important;
+    color: #fff !important;
+    border: none;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    box-shadow: 0 2px 6px rgba(154,85,255,0.18);
+}
+.btn-view:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 18px rgba(154,85,255,0.22);
+}
+/* Make the inline SVG icon inherit the button color */
+.btn-view svg { height: 18px; width: 18px; display: block; }
+.btn-view svg path { fill: currentColor; }
+
+/* FontAwesome icon sizing for eye and trash (keeps icon color white) */
+.fa-eye,
+.fa.fa-eye,
+i.fa.fa-eye {
+    font-family: FontAwesome;
+    font-size: 16px;
+    line-height: 16px;
+    color: #fff;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.fa-trash,
+.fa.fa-trash,
+i.fa.fa-trash {
+    font-family: FontAwesome;
+    font-size: 16px;
+    line-height: 16px;
+    color: #fff;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Ensure delete button SVG inherits color and matches size */
+.btn-delete {
+    padding: 0;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(244,67,54,0.16);
+}
+.btn-delete svg { width: 18px; height: 18px; display: block; }
+.btn-delete svg path { fill: currentColor; }
+.btn-delete {
+    background: #f44336;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    transition: all 0.2s;
+}
+.btn-delete:hover {
+    background: #d32f2f;
+    transform: scale(1.05);
+}
+.report-list-footer {
+    padding: 12px 10px;
+    background: #f9f9f9;
+    font-size: 13px;
+    color: #666;
+    border-top: 1px solid #eee;
+}
+
+/* Dropdown Menus for Column Filter and Export */
+.dropdown-wrapper {
+    position: relative;
+}
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 5px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    min-width: 180px;
+    z-index: 1000;
+    overflow: hidden;
+}
+.dropdown-header {
+    padding: 10px 12px;
+    background: #f5f5f5;
+    font-weight: 700;
+    font-size: 13px;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+}
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    transition: background 0.2s;
+}
+.dropdown-item:hover {
+    background: #f9f9f9;
+}
+.dropdown-item input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+.dropdown-item span {
+    flex: 1;
+}
+button.dropdown-item {
+    border-bottom: 1px solid #f0f0f0;
+}
+button.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+/* Hidden columns */
+.report-list-table th.hidden-column,
+.report-list-table td.hidden-column {
+    display: none;
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background-color: white;
+        padding: 0;
+    }
+    
+    .container {
+        box-shadow: none;
+        padding: 10px;
+    }
+    
+    .form-actions {
+        display: none;
+    }
+    
+    .report-list-container {
+        display: none;
+    }
+}
+
+/* High-specificity overrides for action buttons inside the report list table
+   This prevents the generic `.btn` rules from interfering with circular icon buttons */
+.report-list-table td .btn {
+    padding: 0 !important;
+    border-radius: 50% !important;
+    width: 36px !important;
+    height: 36px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.report-list-table td .btn-view {
+    background-image: linear-gradient(90deg, #da8cff 0%, #9a55ff 100%) !important;
+    background-color: transparent !important;
+    color: #fff !important;
+    box-shadow: 0 2px 6px rgba(154,85,255,0.18) !important;
+}
+.report-list-table td .btn-view svg { width: 16px; height: 16px; }
+.report-list-table td .btn-view svg path { fill: currentColor; }
+
+.report-list-table td .btn-delete {
+    background-image: linear-gradient(90deg, #ff8a8a 0%, #f44336 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 6px rgba(244,67,54,0.16) !important;
+}
+.report-list-table td .btn-delete svg { width: 16px; height: 16px; }
+.report-list-table td .btn-delete svg path { fill: currentColor; }
+
+/* Center the action cell (last column) so buttons appear centered */
+.report-list-table td:last-child {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Modal styles for report popup */
+.modal { position: fixed; inset: 0; z-index: 2000; display: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+.modal-content { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #fff; width: 980px; max-width: calc(100% - 40px); border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); overflow: hidden; }
+.modal-header { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid #eee; background:#fafafa; }
+.modal-body { padding: 14px 18px; max-height: 60vh; overflow:auto; }
+.modal-footer { padding: 12px 16px; border-top:1px solid #eee; display:flex; gap:8px; justify-content:flex-end; background:#fafafa; }
+.modal-row { display:flex; gap:12px; }
+.modal-section { flex:1; margin-bottom:12px; }
+.modal-section label { display:block; font-weight:700; margin-bottom:6px; }
+.modal-input { width:100%; padding:8px 10px; border:1px solid #ddd; border-radius:4px; }
+.modal-textarea { width:100%; min-height:60px; padding:8px 10px; border:1px solid #ddd; border-radius:4px; }
+.modal-list { min-height:60px; padding-left:18px; border:1px dashed #ddd; padding:8px 12px; border-radius:4px; }
+.modal .btn { padding:8px 14px; }
+
+/* CRITICAL: Report modal centering overrides */
+#reportModal {
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	z-index: 9999 !important;
+}
+
+#reportModal .modal-backdrop {
+	position: absolute !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	background: rgba(0, 0, 0, 0.45) !important;
+	z-index: 1 !important;
+}
+
+#reportModal .modal-content {
+	position: relative !important;
+	z-index: 2 !important;
+	margin: auto !important;
+	width: auto !important;
+	max-width: 980px !important;
+	transform: none !important;
+	top: auto !important;
+	left: auto !important;
+	right: auto !important;
+	bottom: auto !important;
+	display: block !important;
+}
+
+#reportModalBackdrop {
+	cursor: pointer !important;
+}
+
+@media (max-width: 1024px) {
+	#reportModal .modal-content {
+		max-width: 90vw !important;
+		width: 100% !important;
+	}
+}
+
+/* Delete modal specific styles */
+.delete-modal .modal-content { max-width: 420px; width: calc(100% - 40px); }
+.delete-modal .danger-icon { width: 88px; height: 88px; border-radius: 50%; background: #fff5e6; border: 4px solid #ffd59e; color: #ff9800; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:42px; margin: 0 auto 8px; }
+.delete-modal .modal-body h2 { font-size:20px; }
+.delete-modal .btn-primary { background:#2e7d32; color:#fff; }
+.delete-modal .btn-danger { background:#d32f2f; color:#fff; }
+.modal .btn-primary { background:#4CAF50; color:#fff; }
+
+/* CRITICAL: Modal centering overrides - highest specificity to override Tailwind/Bootstrap */
+#deleteModal {
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	z-index: 9999 !important;
+}
+
+#deleteModal .modal-backdrop {
+	position: absolute !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	background: rgba(0, 0, 0, 0.55) !important;
+	z-index: 1 !important;
+}
+
+#deleteModal .modal-content {
+	position: relative !important;
+	z-index: 2 !important;
+	margin: auto !important;
+	width: auto !important;
+	max-width: 520px !important;
+	transform: none !important;
+	top: auto !important;
+	left: auto !important;
+	right: auto !important;
+	bottom: auto !important;
+	display: block !important;
+}
+
+/* Ensure backdrop click closes modal */
+#deleteModalBackdrop {
+	cursor: pointer !important;
+}
+
+@media (max-width: 600px) {
+	#deleteModal .modal-content {
+		max-width: calc(100vw - 40px) !important;
+		width: 100% !important;
+	}
+}
